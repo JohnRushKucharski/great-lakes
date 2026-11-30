@@ -15,6 +15,86 @@ Great Lakes Coastal Resiliency Study. It has three layers:
 See [`GLOSSARY.md`](./GLOSSARY.md) for the domain vocabulary (**resource**, **resources
 sheet**, **config sheet**, **subdirectory structure**) used throughout this document.
 
+## Getting started (Windows)
+
+Follow these steps once to prepare this repository on your computer. The commands below
+are for **PowerShell**. To open it in the right folder, open the repository folder in
+File Explorer, right-click an empty area, and choose **Open in Terminal**. If you use
+Visual Studio Code, you can instead choose **Terminal > New Terminal**. The folder is the
+repository root if it contains both `README.md` and `pyproject.toml`.
+
+If you do not have a copy of the repository yet, open the
+[GitHub repository](https://github.com/JohnRushKucharski/great-lakes), choose **Code >
+Download ZIP**, and extract the ZIP file. You do not need to use Git to download the
+repository this way.
+
+### 1. Install uv
+
+`uv` installs the Python tools and packages this repository needs. In PowerShell, copy
+and run:
+
+```powershell
+winget install --id=astral-sh.uv -e
+```
+
+If Windows asks you to confirm, follow the prompt. When the installation finishes, close
+PowerShell and open it again so Windows can find `uv`. If `winget` is not available, use
+the [official uv installer for Windows](https://docs.astral.sh/uv/getting-started/installation/):
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+Close and reopen PowerShell after installing uv. Check that it is available:
+
+```powershell
+uv --version
+```
+
+PowerShell should print a version number.
+
+### 2. Install this repository's requirements
+
+In PowerShell, go to the repository root as described above, then run:
+
+```powershell
+uv sync --group test --group dev
+```
+
+This may take several minutes. It creates a private `.venv` folder for this repository's
+packages and finds or downloads a compatible Python version; it does not replace your
+computer's Python installation. Keep the computer connected to the internet while it
+runs. When it finishes, setup is complete. You only need to repeat this command if the
+repository's dependencies change.
+
+For development instructions—including cloning the repository, working on a branch,
+checking the Python environment, running tests, and opening a pull request—see
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+### If setup does not work
+
+- **`uv` is not recognized as a command:** Close and reopen PowerShell, then try
+  `uv --version` again. If it still fails, use the official installer above. On a
+  work-managed computer, an installation may be blocked by organization settings; ask
+  your IT team for help rather than changing security settings.
+- **`uv sync` says it cannot find `pyproject.toml`:** PowerShell is in the wrong folder.
+  Open a terminal from the folder that contains `README.md` and `pyproject.toml`, then
+  run `uv sync --group test --group dev` again.
+- **The install says Git is missing or it cannot download a GitHub dependency:** This
+  repository downloads two of its packages from GitHub. Install
+  [Git for Windows](https://git-scm.com/download/win), close and reopen PowerShell, and
+  repeat the sync command. If the message instead mentions a network or connection
+  failure, check your internet connection; a work network may need IT to allow access to
+  GitHub and the Python package index.
+- **uv cannot find or download a compatible Python version:** Run
+  `uv python install 3.12`, then run `uv sync --group test --group dev` again. If the
+  download is blocked, ask your IT team about the network restriction.
+- **A later `uv run` command fails with “Failed to canonicalize script path”:** Use the
+  repository's local Python directly instead. For example, run
+  `.\.venv\Scripts\python.exe -m pytest` to run the tests, or
+  `.\.venv\Scripts\python.exe workflows/analysis/data-products/avg/scripts/clean.py --help`
+  to check a workflow script's options.
+
 ## How the pieces fit
 
 ```mermaid
@@ -120,16 +200,7 @@ to regenerate its outputs:
 | Long Tail Point overtopping | [`case-studies/long-tail-point/overtopping`](case-studies/long-tail-point/overtopping/README.md) |
 | Long Tail Point habitat | [`case-studies/long-tail-point/habitat`](case-studies/long-tail-point/habitat/README.md) |
 
-## Installation
-
-```powershell
-uv sync --group test --group dev
-```
-
-`hydropattern` is a pinned git dependency (see `pyproject.toml`, currently `v0.3.3`);
-`pandas`,
-`openpyxl`, `scipy` (Delaunay triangulation, via `climate-canvas`), `python-calamine`
-(fast `.xlsx` reading), and `xlsxwriter` (workbook writing) are all direct dependencies.
+## Rebuilding data products
 
 You only need to re-run the data-product scripts if the raw source workbooks in
 `data/raw/` change (see each product's README for options such as `--units`/`--datum`):
