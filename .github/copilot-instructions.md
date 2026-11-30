@@ -117,9 +117,9 @@ uv run python case-studies/long-tail-point/overtopping/scripts/make_figures.py
 
 - Tracked: `data/` (raw, products, summary figures), every `inputs/`, `deliverables/`,
   figures embedded in docs or memos, the overtopping `dashboard.html` and `manifest.js`, the
-  habitat reliability tables.
+  habitat reliability tables, and `.github/skills/`.
 - Gitignored: other `outputs/`, `__pycache__`, the dashboard zip (published as a GitHub Release
-  asset, tag `v1`), `skills/` (local AI tooling only).
+  asset, tag `v1`).
 - Inputs needed to reproduce outputs are committed. When an input set is replaced by a
   near-identical update, replace/remove the stale one.
 - `data/raw/` is read-only. Never edit it.

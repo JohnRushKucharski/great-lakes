@@ -8,12 +8,7 @@ __pycache__/
 .coverage
 htmlcov/
 
-# Data policy: raw/ inputs, code, and small template workbooks are committed.
-# Regenerable analysis outputs (derived from raw/ via scripts) are NOT committed --
-# keep them locally as insurance, regenerate via the batch/clean scripts if lost.
-data/analysis/
-# bulk/intermediate outputs of the data products (regenerate via each product's scripts);
-# the docs-embedded figures and data/ products are tracked instead
+# Bulk/intermediate outputs are regenerable; data/ products are tracked instead.
 workflows/analysis/data-products/*/outputs/
 # evaluation and data-analysis workflow outputs (regenerate via each workflow's scripts)
 workflows/analysis/data-analysis/*/outputs/
@@ -39,6 +34,3 @@ manual_tests/
 .DS_Store
 Thumbs.db
 .vscode/
-
-# AI tooling
-skills/
